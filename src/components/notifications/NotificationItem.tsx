@@ -24,7 +24,7 @@ export default function NotificationItem({
 
   return (
     <div
-      className={`relative flex items-start justify-between rounded-xl border p-3 transition hover:bg-goldd dark:hover:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-gray-200 dark:focus:ring-gray-700`}
+      className={`relative text-[#B9A779] bg-[#161616] flex items-start justify-between rounded-xl border p-3 transition hover:bg-goldd dark:hover:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-gray-200 dark:focus:ring-gray-700`}
     >
       <button
         onClick={onClick}
@@ -39,19 +39,15 @@ export default function NotificationItem({
         />
         <div className="flex-1">
           <div className="mb-0.5 flex items-center justify-between">
-            <h4 className="text-sm font-semibold text-gray-900 dark:text-gray-100">
-              {title}
-            </h4>
-            <span className="text-xs text-gray-500 dark:text-gray-400">
-              {timeAgo(createdAt)}
-            </span>
+            <h4 className="text-sm font-semibold text-[#B9A779]">{title}</h4>
+            <span className="text-xs text-[#B9A779]">{timeAgo(createdAt)}</span>
           </div>
           {body && (
             <p className="text-sm text-gray-600 dark:text-gray-300">{body}</p>
           )}
         </div>
         {href && (
-          <ChevronLeft className="mt-1 size-4 shrink-0 text-gray-400 dark:text-gray-500" />
+          <ChevronLeft className="mt-1 size-4 shrink-0 text-[#B9A779]" />
         )}
       </button>
 
@@ -59,11 +55,11 @@ export default function NotificationItem({
       <Button
         size="icon"
         variant="ghost"
-        className="ml-2 self-start shrink-0"
+        className="ml-2 self-start shrink-0 text-[#B9A779]"
         onClick={() => remove(id)}
         aria-label="حذف الإشعار"
       >
-        <Trash2 className="size-4 text-gray-400 dark:text-gray-500 hover:text-red-500 dark:hover:text-red-400" />
+        <Trash2 className="size-4 text-[#B9A779]" />
       </Button>
     </div>
   );

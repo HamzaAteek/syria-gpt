@@ -43,26 +43,29 @@ export default function NotificationBell() {
 
   return (
     <>
-      <div className={`${darkMode ? "dark" : "light"}`}>
+      <div>
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <button
-              className="relative rounded-full p-2 outline-none transition hover:bg-primary focus:ring-2 focus:ring-gray-300"
+              className="relative text-[#B9A779] rounded-full p-2 outline-none transition hover:bg-primary focus:ring-2 focus:ring-gray-300"
               aria-label="الإشعارات"
             >
               <Bell className="size-6" />
               {unread > 0 && (
-                <span className="absolute -right-0.5 -top-0.5 inline-flex min-w-5 items-center justify-center rounded-full bg-red-500 px-1.5 text-[10px] font-bold text-white shadow">
+                <span className="absolute -right-0.5 -top-0.5 text-[#B9A779] inline-flex min-w-5 items-center justify-center rounded-full bg-red-500 px-1.5 text-[10px] font-boldshadow">
                   {countLabel}
                 </span>
               )}
             </button>
           </DropdownMenuTrigger>
 
-          <DropdownMenuContent align="end" className="w-full sm:w-[380px] p-0">
-            <div className={`p-3 `}>
-              <div className="mb-2 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
-                <DropdownMenuLabel className="p-0 text-base text-gray-900 dark:text-gray-100">
+          <DropdownMenuContent
+            align="end"
+            className="w-full sm:w-[380px] max-h-[80vh] p-0"
+          >
+            <div className={`p-3 bg-[#161616] text-[#B9A779]`}>
+              <div className="mb-2 flex flex-row-reverse items-start sm:items-center justify-between gap-2">
+                <DropdownMenuLabel className="p-0 text-base">
                   الإشعارات
                 </DropdownMenuLabel>
                 <div className={`flex items-center gap-2`}>
@@ -81,7 +84,7 @@ export default function NotificationBell() {
                     onClick={clear}
                     aria-label="حذف الكل"
                   >
-                    <Trash2 className="size-4 text-gray-600 dark:text-gray-400 hover:text-red-500 dark:hover:text-red-400" />
+                    <Trash2 className="size-4 text-[#B9A779] hover:text-red-500 dark:hover:text-red-400" />
                   </Button>
                 </div>
               </div>
@@ -89,7 +92,7 @@ export default function NotificationBell() {
               <Separator />
             </div>
 
-            <ScrollArea className="max-60vh] px-3 pb-3">
+            <ScrollArea className={` bg-[#161616] text-[#B9A779] px-3 pb-3`}>
               <div
                 className={`flex flex-col gap-2 
                   `}
@@ -136,8 +139,10 @@ export default function NotificationBell() {
                   <DialogHeader>
                     <DialogTitle>{selected.title}</DialogTitle>
                   </DialogHeader>
-                  <div className="mt-2 text-sm">{selected.body}</div>
-                  <div className="mt-4 text-xs text-gray-400 text-left">
+                  <div className="mt-2 text-sm text-[#B9A779]">
+                    {selected.body}
+                  </div>
+                  <div className="mt-4 text-xs text-left text-[#B9A779]">
                     {new Date(selected.createdAt).toLocaleString("ar-EG")}
                   </div>
                 </>

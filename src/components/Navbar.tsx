@@ -14,7 +14,7 @@ export default function Navbar() {
         darkMode ? "dark" : "light"
       }`}
     >
-      <div className="text-lg font-semibold">مشروعي</div>
+      <div className="text-lg font-semibold">Syria gpt</div>
       {/* زر Toggle الوضع الليلي/النهاري */}
       <div className="flex justify-end mb-6">
         <Button
