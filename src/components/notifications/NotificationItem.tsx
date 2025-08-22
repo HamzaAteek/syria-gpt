@@ -2,7 +2,7 @@
 
 import { timeAgo } from "@/src/lib/time";
 import { ChevronLeft, Trash2 } from "lucide-react";
-import type { Notification } from "@/.next/types/notification";
+import type { Notification } from "@/src/types/notification";
 import { Button } from "@/src/components/ui/button";
 
 type Props = {

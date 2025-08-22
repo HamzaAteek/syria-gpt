@@ -2,7 +2,7 @@
 "use client";
 
 import { create } from "zustand";
-import type { Notification } from "@/.next/types/notification";
+import type { Notification } from "@/src/types/notification";
 import { uid } from "@/src/lib/id";
 import { toast } from "sonner";
 
