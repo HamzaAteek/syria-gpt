@@ -15,7 +15,17 @@ type Store = {
   remove: (id: string) => void;
   clear: () => void;
 };
+type ThemeStore = {
+  darkMode: boolean;
+  toggle: () => void;
+  setDarkMode: (value: boolean) => void;
+};
 
+export const useThemeStore = create<ThemeStore>((set) => ({
+  darkMode: false,
+  toggle: () => set((state) => ({ darkMode: !state.darkMode })),
+  setDarkMode: (value: boolean) => set({ darkMode: value }),
+}));
 export const useNotifications = create<Store>((set, get) => ({
   notifications: [],
 

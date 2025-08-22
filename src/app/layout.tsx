@@ -15,7 +15,7 @@ export default function RootLayout({
   return (
     <html lang="ar">
       <body>
-        <Navbar /> {/* لا مشكلة هنا */}
+        <Navbar />
         {children}
       </body>
     </html>

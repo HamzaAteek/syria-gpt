@@ -1,25 +1,32 @@
-// components/notifications/NotificationBell.tsx
 "use client";
 
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { Bell, CheckCheck, Trash2 } from "lucide-react";
 import { useNotifications } from "@/src/lib/notifications-store";
 import NotificationItem from "./NotificationItem";
+import { useThemeStore } from "@/src/lib/notifications-store";
 
 import {
   DropdownMenu,
   DropdownMenuTrigger,
   DropdownMenuContent,
   DropdownMenuLabel,
-  DropdownMenuSeparator,
 } from "@/src/components/ui/dropdown-menu";
 import { ScrollArea } from "@/src/components/ui/scroll-area";
 import { Button } from "@/src/components/ui/button";
 import { Separator } from "@/src/components/ui/separator";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 
 export default function NotificationBell() {
   const notifications = useNotifications((s) => s.notifications);
   const markAllRead = useNotifications((s) => s.markAllRead);
+  const markRead = useNotifications((s) => s.markRead);
+  const remove = useNotifications((s) => s.remove);
   const clear = useNotifications((s) => s.clear);
 
   const unread = useMemo(
@@ -28,70 +35,117 @@ export default function NotificationBell() {
   );
   const countLabel = unread > 99 ? "99+" : unread.toString();
 
+  const darkMode = useThemeStore((s) => s.darkMode);
+
+  const [selected, setSelected] = useState<(typeof notifications)[0] | null>(
+    null
+  );
+
   return (
-    <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        <button
-          className="relative rounded-full p-2 outline-none transition hover:bg-gray-100 focus:ring-2 focus:ring-gray-300"
-          aria-label="الإشعارات"
-        >
-          <Bell className="size-6" />
-          {unread > 0 && (
-            <span className="absolute -right-0.5 -top-0.5 inline-flex min-w-5 items-center justify-center rounded-full bg-red-500 px-1.5 text-[10px] font-bold text-white shadow">
-              {countLabel}
-            </span>
-          )}
-        </button>
-      </DropdownMenuTrigger>
+    <>
+      <div className={`${darkMode ? "dark" : "light"}`}>
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <button
+              className="relative rounded-full p-2 outline-none transition hover:bg-primary focus:ring-2 focus:ring-gray-300"
+              aria-label="الإشعارات"
+            >
+              <Bell className="size-6" />
+              {unread > 0 && (
+                <span className="absolute -right-0.5 -top-0.5 inline-flex min-w-5 items-center justify-center rounded-full bg-red-500 px-1.5 text-[10px] font-bold text-white shadow">
+                  {countLabel}
+                </span>
+              )}
+            </button>
+          </DropdownMenuTrigger>
 
-      <DropdownMenuContent align="end" className="w-[380px] p-0">
-        <div className="p-3">
-          <div className="mb-2 flex items-center justify-between">
-            <DropdownMenuLabel className="p-0 text-base">
-              الإشعارات
-            </DropdownMenuLabel>
-            <div className="flex items-center gap-2">
-              <Button
-                variant="secondary"
-                size="sm"
-                onClick={markAllRead}
-                disabled={unread === 0}
-              >
-                <CheckCheck className="mr-1 size-4" />
-                تعليم الكل مقروء
-              </Button>
-              <Button
-                variant="ghost"
-                size="icon"
-                onClick={clear}
-                aria-label="حذف الكل"
-              >
-                <Trash2 className="size-4" />
-              </Button>
-            </div>
-          </div>
-
-          <Separator />
-        </div>
-
-        <ScrollArea className="max-h-[60vh] px-3 pb-3">
-          <div className="flex flex-col gap-2">
-            {notifications.length === 0 ? (
-              <div className="py-10 text-center text-sm text-gray-500">
-                لا توجد إشعارات
+          <DropdownMenuContent align="end" className="w-full sm:w-[380px] p-0">
+            <div className={`p-3 `}>
+              <div className="mb-2 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
+                <DropdownMenuLabel className="p-0 text-base text-gray-900 dark:text-gray-100">
+                  الإشعارات
+                </DropdownMenuLabel>
+                <div className={`flex items-center gap-2`}>
+                  <Button
+                    variant="secondary"
+                    size="sm"
+                    onClick={markAllRead}
+                    disabled={unread === 0}
+                  >
+                    <CheckCheck className="mr-1 size-4" />
+                    تعليم الكل مقروء
+                  </Button>
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    onClick={clear}
+                    aria-label="حذف الكل"
+                  >
+                    <Trash2 className="size-4 text-gray-600 dark:text-gray-400 hover:text-red-500 dark:hover:text-red-400" />
+                  </Button>
+                </div>
               </div>
-            ) : (
-              notifications.map((n) => (
-                <NotificationItem
-                  key={n.id}
-                  notification={n}
-                  markRead={markAllRead}
-                />
-              ))
-            )}
-          </div>
-        </ScrollArea>
-      </DropdownMenuContent>
-    </DropdownMenu>
+
+              <Separator />
+            </div>
+
+            <ScrollArea className="max-60vh] px-3 pb-3">
+              <div
+                className={`flex flex-col gap-2 
+                  `}
+              >
+                {notifications.length === 0 ? (
+                  <div className="py-10 text-center text-sm">
+                    لا توجد إشعارات
+                  </div>
+                ) : (
+                  // notifications.map((n) => (
+                  //   <NotificationItem
+                  //     key={n.id}
+                  //     notification={n}
+                  //     markRead={(id) => {
+                  //       markRead(id);
+                  //       setSelected(n);
+                  //     }}
+                  //     remove={remove}
+                  //   />
+                  // ))
+                  notifications.map((n) => (
+                    <NotificationItem
+                      key={n.id}
+                      notification={n}
+                      markRead={(id) => {
+                        if (!n.read) markRead(id); // ضع فقط إذا كان غير مقروء
+                        setSelected(n); // افتح النافذة دائمًا
+                      }}
+                      remove={remove}
+                    />
+                  ))
+                )}
+              </div>
+            </ScrollArea>
+          </DropdownMenuContent>
+        </DropdownMenu>
+
+        {/* نافذة منبثقة */}
+        <div>
+          <Dialog open={!!selected} onOpenChange={() => setSelected(null)}>
+            <DialogContent>
+              {selected && (
+                <>
+                  <DialogHeader>
+                    <DialogTitle>{selected.title}</DialogTitle>
+                  </DialogHeader>
+                  <div className="mt-2 text-sm">{selected.body}</div>
+                  <div className="mt-4 text-xs text-gray-400 text-left">
+                    {new Date(selected.createdAt).toLocaleString("ar-EG")}
+                  </div>
+                </>
+              )}
+            </DialogContent>
+          </Dialog>
+        </div>
+      </div>
+    </>
   );
 }

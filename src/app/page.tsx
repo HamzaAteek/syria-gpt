@@ -1,10 +1,10 @@
 "use client";
-
 import { useNotifications } from "@/src/lib/notifications-store";
 import { Button } from "@/src/components/ui/button";
-
+import { useThemeStore } from "@/src/lib/notifications-store";
 export default function HomePage() {
   const addNotification = useNotifications((s) => s.add);
+  const darkMode = useThemeStore((s) => s.darkMode);
 
   // دالة لإطلاق إشعار حسب النوع
   const notify = (
@@ -43,9 +43,14 @@ export default function HomePage() {
   };
 
   return (
-    <div className="space-y-6">
-      <h1 className="text-2xl font-bold">تجربة الإشعارات (US-042)</h1>
-      <div className="flex flex-wrap gap-2">
+    <div
+      className={`min-h-screen p-6 transition-colors duration-300  ${
+        darkMode ? "dark" : "light"
+      }`}
+    >
+      <h1 className="text-2xl font-bold mb-4">تجربة الإشعارات (US-042)</h1>
+
+      <div className="flex flex-wrap gap-2 mb-4">
         <Button onClick={() => notify("message")}>رسالة</Button>
         <Button onClick={() => notify("success")}>نجاح</Button>
         <Button onClick={() => notify("warning")}>تحذير</Button>
@@ -53,7 +58,7 @@ export default function HomePage() {
         <Button onClick={() => notify("update")}>تحديث</Button>
       </div>
 
-      <p className="text-gray-600">
+      <p>
         جرّب الضغط على الأزرار لإطلاق إشعارات. ستظهر في قائمة الجرس وتحدّث عداد
         الإشعارات غير المقروءة.
       </p>
